@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="260dp"
+    android:viewportWidth="140"
+    android:viewportHeight="260">
+    <!-- Mirrors -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,74 C14,71 20,70 27,71 L27,80 L13,80 C11,80 10,78 10,76.5 C10,75 11,74.5 12,74 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M128,74 C126,71 120,70 113,71 L113,80 L127,80 C129,80 130,78 130,76.5 C130,75 129,74.5 128,74 Z" />
+    <!-- Sculpted Compact SUV Body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M26,32 C26,18 44,14 70,14 C96,14 114,18 114,32 L115,72 C116,100 116,158 115,186 L114,224 C114,236 100,242 70,242 C40,242 26,236 26,224 L25,186 C24,158 24,100 25,72 Z" />
+</vector>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_root">#0D1117</color>
+    <color name="bg_card">#161B22</color>
+    <color name="bg_card_elevated">#1F2630</color>
+    <color name="border_subtle">#30363D</color>
+
+    <color name="text_primary">#F0F6FC</color>
+    <color name="text_secondary">#9BA3AE</color>
+    <color name="text_muted">#6E7681</color>
+
+    <color name="accent_blue">#388BFD</color>
+    <color name="accent_blue_dark">#1F6FEB</color>
+    <color name="accent_cyan">#39C5CF</color>
+
+    <color name="status_pass">#2EA043</color>
+    <color name="status_pass_bg">#122D1B</color>
+    <color name="status_warn">#D29922</color>
+    <color name="status_warn_bg">#2E2311</color>
+    <color name="status_fail">#F85149</color>
+    <color name="status_fail_bg">#361619</color>
+    <color name="status_neutral">#8B949E</color>
+    <color name="status_neutral_bg">#21262D</color>
+</resources>

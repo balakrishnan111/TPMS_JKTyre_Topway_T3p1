@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TPMS</string>
+    <string name="subtitle_headunit">Topway T3L BLE Monitor &amp; JK Tyre Readiness (v1.4.0)</string>
+
+    <string name="btn_scan_start">Start BLE Monitor</string>
+    <string name="btn_scan_stop">Stop Monitor</string>
+    <string name="btn_probe_all">Probe All Modes</string>
+    <string name="btn_usb_ble">USB BT Scan</string>
+    <string name="btn_usb_stop">Stop USB BT</string>
+    <string name="btn_root_check">Root Check</string>
+    <string name="btn_http_start">Start HTTP :8765</string>
+    <string name="btn_http_stop">Stop HTTP :8765</string>
+    <string name="btn_enable_bt">Enable BT</string>
+    <string name="btn_permissions">Permissions</string>
+    <string name="btn_location">Location</string>
+    <string name="btn_refresh">Re-check</string>
+    <string name="btn_copy_report">Copy Report</string>
+    <string name="btn_clear_log">Clear</string>
+
+    <string name="section_verdict">Compatibility Verdict</string>
+    <string name="section_capabilities">Bluetooth LE Hardware &amp; Stack</string>
+    <string name="section_device">Headunit &amp; Platform Info</string>
+    <string name="section_events">Live Bluetooth LE Events</string>
+    <string name="section_devices">Discovered BLE Devices</string>
+
+    <string name="filter_tpms_only">TPMS / JK Only</string>
+    <string name="empty_events_hint">No BLE events logged yet. Tap \"Start BLE Monitor\" to stream live ScanCallback, Adapter, and GATT events on screen.</string>
+    <string name="empty_scan_hint">Discovered BLE devices will appear here. Tap a device to inspect raw hex or test a BLE GATT connection.</string>
+</resources>

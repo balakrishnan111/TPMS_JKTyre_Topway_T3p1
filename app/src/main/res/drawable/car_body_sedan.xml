@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="260dp"
+    android:viewportWidth="140"
+    android:viewportHeight="260">
+    <!-- Mirrors -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M14,76 C16,74 22,72 29,73 L29,82 L15,82 C13,82 12,80 12,78 C12,77 13,76.5 14,76 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M126,76 C124,74 118,72 111,73 L111,82 L125,82 C127,82 128,80 128,78 C128,77 127,76.5 126,76 Z" />
+    <!-- Sculpted Sedan Body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,26 C31,12 49,8 70,8 C91,8 109,12 109,26 L112,72 C113,100 113,160 112,188 L110,232 C110,244 95,250 70,250 C45,250 30,244 30,232 L28,188 C27,160 27,100 28,72 Z" />
+</vector>
