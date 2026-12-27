@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="tpms_title_size">13sp</dimen>
+    <dimen name="tpms_batt_size">11sp</dimen>
+    <dimen name="tpms_status_size">12sp</dimen>
+    <dimen name="tpms_press_value_size">34sp</dimen>
+    <dimen name="tpms_press_unit_size">18sp</dimen>
+    <dimen name="tpms_temp_value_size">25sp</dimen>
+    <dimen name="tpms_temp_unit_size">15sp</dimen>
+    <dimen name="tpms_spare_press_value_size">26sp</dimen>
+    <dimen name="tpms_spare_press_unit_size">15sp</dimen>
+    <dimen name="tpms_spare_temp_value_size">20sp</dimen>
+    <dimen name="tpms_spare_temp_unit_size">13sp</dimen>
+    <dimen name="tpms_card_pad_v">6dp</dimen>
+</resources>

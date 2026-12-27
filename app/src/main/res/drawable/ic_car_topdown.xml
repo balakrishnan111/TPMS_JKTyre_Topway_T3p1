@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="260dp"
+    android:viewportWidth="140"
+    android:viewportHeight="260">
+
+    <!-- Subtle ground shadow -->
+    <path
+        android:fillColor="#44000000"
+        android:pathData="M26,24 C26,12 42,6 70,6 C98,6 114,12 114,24 L118,236 C118,248 102,254 70,254 C38,254 22,248 22,236 Z" />
+
+    <!-- Side Mirrors -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M14,76 L26,72 L26,84 L15,84 C13,84 12,82 12,80 C12,78 13,77 14,76 Z" />
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M126,76 L114,72 L114,84 L125,84 C127,84 128,82 128,80 C128,78 127,77 126,76 Z" />
+
+    <!-- Car Main Body -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="1.5"
+        android:pathData="M30,28 C30,14 48,10 70,10 C92,10 110,14 110,28 L112,230 C112,242 96,248 70,248 C44,248 28,242 28,230 Z" />
+
+    <!-- Hood Contour Lines -->
+    <path
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="1.5"
+        android:pathData="M42,26 L46,66 M98,26 L94,66" />
+
+    <!-- Front Headlights -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M33,22 C36,16 44,14 49,15 L44,24 L33,26 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M107,22 C104,16 96,14 91,15 L96,24 L107,26 Z" />
+
+    <!-- Windshield -->
+    <path
+        android:fillColor="#1E293B"
+        android:strokeColor="#475569"
+        android:strokeWidth="1"
+        android:pathData="M38,66 C48,60 92,60 102,66 L96,98 C86,94 54,94 44,98 Z" />
+
+    <!-- Roof / Sunroof -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="1"
+        android:pathData="M44,100 C54,96 86,96 96,100 L95,168 C85,171 55,171 45,168 Z" />
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M48,108 L92,108 L91,142 L49,142 Z" />
+
+    <!-- Rear Glass -->
+    <path
+        android:fillColor="#1E293B"
+        android:strokeColor="#475569"
+        android:strokeWidth="1"
+        android:pathData="M45,171 C55,174 85,174 95,171 L101,206 C88,212 52,212 39,206 Z" />
+
+    <!-- Side Windows -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M35,78 L41,100 L42,168 L36,192 L32,188 L33,82 Z" />
+    <path
+        android:fillColor="#334155"
+        android:pathData="M105,78 L99,100 L98,168 L104,192 L108,188 L107,82 Z" />
+
+    <!-- Rear Taillights -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M33,234 L48,238 L46,243 C38,242 33,239 33,234 Z" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M107,234 L92,238 L94,243 C102,242 107,239 107,234 Z" />
+</vector>

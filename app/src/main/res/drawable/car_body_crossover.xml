@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="260dp"
+    android:viewportWidth="140"
+    android:viewportHeight="260">
+    <!-- Mirrors -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M13,75 C15,72 21,71 28,72 L28,81 L14,81 C12,81 11,79 11,77.5 C11,76 12,75.5 13,75 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M127,75 C125,72 119,71 112,72 L112,81 L126,81 C128,81 129,79 129,77.5 C129,76 128,75.5 127,75 Z" />
+    <!-- Sculpted Crossover Body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M27,28 C27,12 46,8 70,8 C94,8 113,12 113,28 L115,72 C116,102 115,160 113,188 L111,226 C111,240 96,248 70,248 C44,248 29,240 29,226 L27,188 C25,160 24,102 25,72 Z" />
+</vector>

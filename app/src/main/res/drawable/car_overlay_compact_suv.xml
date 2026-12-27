@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="260dp"
+    android:viewportWidth="140"
+    android:viewportHeight="260">
+    <!-- 3D Side Contours -->
+    <path android:fillColor="#26000000" android:pathData="M26,32 L32,32 L32,224 L26,224 L24,186 L24,100 Z" />
+    <path android:fillColor="#26000000" android:pathData="M114,32 L108,32 L108,224 L114,224 L116,186 L116,100 Z" />
+    <!-- Glossy Hood Highlight -->
+    <path android:fillColor="#30FFFFFF" android:pathData="M46,18 C57,16 83,16 94,18 L90,64 C80,62 60,62 50,64 Z" />
+    <path android:strokeColor="#38000000" android:strokeWidth="1.3" android:pathData="M40,28 L44,68 M100,28 L96,68" />
+    <!-- LED Headlights -->
+    <path android:fillColor="#E0F2FE" android:pathData="M30,25 C34,18 42,16 48,19 L44,26 L30,28 Z" />
+    <path android:fillColor="#38BDF8" android:pathData="M31,26 L44,23 L45,25 L31,28 Z" />
+    <path android:fillColor="#E0F2FE" android:pathData="M110,25 C106,18 98,16 92,19 L96,26 L110,28 Z" />
+    <path android:fillColor="#38BDF8" android:pathData="M109,26 L96,23 L95,25 L109,28 Z" />
+    <!-- Windshield + Sheen -->
+    <path android:fillColor="#0B1324" android:strokeColor="#64748B" android:strokeWidth="1" android:pathData="M35,68 C47,62 93,62 105,68 L99,98 C87,94 53,94 41,98 Z" />
+    <path android:fillColor="#22FFFFFF" android:pathData="M43,67 L63,65 L51,96 L42,97 Z" />
+    <!-- Roof Rails -->
+    <path android:strokeColor="#CBD5E1" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M39,103 L39,204 M101,103 L101,204" />
+    <!-- Sunroof + Subtle Seats -->
+    <path android:fillColor="#090F1D" android:strokeColor="#334155" android:strokeWidth="1" android:pathData="M46,107 L94,107 L94,168 L46,168 Z" />
+    <path android:fillColor="#16FFFFFF" android:pathData="M49,109 L76,109 L58,166 L47,166 Z" />
+    <!-- Rear Glass -->
+    <path android:fillColor="#0B1324" android:strokeColor="#64748B" android:strokeWidth="1" android:pathData="M43,198 L97,198 L101,218 C86,222 54,222 39,218 Z" />
+    <!-- Side Windows -->
+    <path android:fillColor="#0F172A" android:strokeColor="#94A3B8" android:strokeWidth="0.8" android:pathData="M31,78 L37,99 L37,192 L32,204 L29,198 L30,82 Z" />
+    <path android:fillColor="#0F172A" android:strokeColor="#94A3B8" android:strokeWidth="0.8" android:pathData="M109,78 L103,99 L103,192 L108,204 L111,198 L110,82 Z" />
+    <!-- 3D LED Taillights -->
+    <path android:fillColor="#DC2626" android:pathData="M31,229 L50,232 L48,238 C37,237 31,234 31,229 Z" />
+    <path android:fillColor="#FCA5A5" android:pathData="M33,231 L48,234 L47,235 L33,232 Z" />
+    <path android:fillColor="#DC2626" android:pathData="M109,229 L90,232 L92,238 C103,237 109,234 109,229 Z" />
+    <path android:fillColor="#FCA5A5" android:pathData="M107,231 L92,234 L93,235 L107,232 Z" />
+</vector>
