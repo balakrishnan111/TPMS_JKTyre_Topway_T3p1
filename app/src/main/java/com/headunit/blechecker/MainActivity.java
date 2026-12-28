@@ -456,7 +456,8 @@ public class MainActivity extends Activity {
         registerSystemReceiver();
         refreshDiagnostics();
         appendEvent("INIT", "Headunit BLE Monitor v1.4.0 ready (" + Build.MANUFACTURER + " " + Build.MODEL + ", API " + Build.VERSION.SDK_INT + ")", false, false);
-        startDebugHttpServer();
+        tvDebugUrl.setText("Debug HTTP OFF (tap \"Start HTTP :8765\" to expose)");
+        btnHttpServer.setText(R.string.btn_http_start);
         updateScanStatusText();
     }
 
@@ -1259,6 +1260,7 @@ public class MainActivity extends Activity {
     }
 
     private void startUsbBleScanFlow() {
+        TpmsMonitorService.stopMonitoring(this);
         UsbManager um = (UsbManager) getSystemService(Context.USB_SERVICE);
         if (um == null) {
             appendEvent("USB_ERR", "UsbManager service unavailable", false, false);

@@ -412,39 +412,52 @@ public final class UsbBleHciScanner {
             byte[] rx,
             Listener listener
     ) throws InterruptedException {
-        if (lastMfgId != 93 || lastLmpSub != 0x8851 || appContext == null) {
+        if (lastMfgId != 93 || appContext == null) {
             return false;
         }
+        final String chipName;
+        final String fwAsset;
+        final String cfgAsset;
+        if (lastLmpSub == 0x8851) {
+            chipName = "RTL8851BU";
+            fwAsset = "rtl_bt/rtl8851bu_fw.bin";
+            cfgAsset = null;
+        } else if (lastLmpSub == 0x8761) {
+            chipName = "RTL8761BU";
+            fwAsset = "rtl_bt/rtl8761bu_fw.bin";
+            cfgAsset = "rtl_bt/rtl8761bu_config.bin";
+        } else {
+            return false;
+        }
+
         // If HCI_Rev is already patched (non-zero and != 0x000B ROM rev), skip re-upload
         if (lastHciRev > 0x0020) {
-            listener.onUsbLog("USB_RTL_FW", String.format(Locale.US, "RTL8851BU already patched (Rev=0x%04X)", lastHciRev));
+            listener.onUsbLog("USB_RTL_FW", String.format(Locale.US, "%s already patched (Rev=0x%04X)", chipName, lastHciRev));
             return false;
         }
 
         int romSt = sendSync(conn, epIntIn, frameBuf, rx, OP_RTL_READ_ROM_VER, new byte[0], "RTL_Read_ROM_Ver", listener);
         int eco = (romSt == 0 ? lastRtlRomVer : 0) + 1;
 
-        byte[] rawFw;
-        try (java.io.InputStream is = appContext.getAssets().open("rtl_bt/rtl8851bu_fw.bin")) {
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            byte[] tmp = new byte[4096];
-            int r;
-            while ((r = is.read(tmp)) != -1) {
-                baos.write(tmp, 0, r);
-            }
-            rawFw = baos.toByteArray();
-        } catch (Throwable t) {
-            listener.onUsbLog("USB_RTL_FW", "Failed to read rtl8851bu_fw.bin: " + t.getMessage());
+        byte[] rawFw = readAssetBytes(appContext, fwAsset);
+        if (rawFw == null) {
+            listener.onUsbLog("USB_RTL_FW", "Failed to read " + fwAsset);
             return false;
         }
+        byte[] rawCfg = cfgAsset != null ? readAssetBytes(appContext, cfgAsset) : null;
 
-        byte[] payload = parseRtbtCoreV2(rawFw, eco);
+        byte[] payload;
+        if (rawFw.length >= 8 && "RTBTCore".equals(new String(rawFw, 0, 8, java.nio.charset.StandardCharsets.US_ASCII))) {
+            payload = parseRtbtCoreV2(rawFw, eco);
+        } else {
+            payload = parseRealtechV1(rawFw, eco, rawCfg);
+        }
         if (payload == null || payload.length == 0) {
-            listener.onUsbLog("USB_RTL_FW", "Failed to parse RTBTCore v2 firmware for eco=" + eco);
+            listener.onUsbLog("USB_RTL_FW", "Failed to parse " + chipName + " firmware for eco=" + eco);
             return false;
         }
 
-        listener.onUsbLog("USB_RTL_FW", "Uploading RTL8851BU firmware (" + payload.length + " bytes, eco=" + eco + ")...");
+        listener.onUsbLog("USB_RTL_FW", "Uploading " + chipName + " firmware (" + payload.length + " bytes, eco=" + eco + ")...");
         final int fragLen = 252;
         int totalChunks = (payload.length + fragLen - 1) / fragLen;
         int seq = 0;
@@ -473,9 +486,66 @@ public final class UsbBleHciScanner {
 
         listener.onUsbLog("USB_RTL_FW", "Upload complete (" + totalChunks + " chunks). Sending HCI_Reset...");
         sendSync(conn, epIntIn, frameBuf, rx, OP_RESET, new byte[0], "HCI_Reset(PostFW)", listener);
-        Thread.sleep(200);
-        pumpEvents(conn, epIntIn, frameBuf, rx, 200, listener);
+        Thread.sleep(250);
+        pumpEvents(conn, epIntIn, frameBuf, rx, 250, listener);
         return true;
+    }
+
+    private static byte[] readAssetBytes(Context ctx, String path) {
+        try (java.io.InputStream is = ctx.getAssets().open(path)) {
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            byte[] tmp = new byte[4096];
+            int r;
+            while ((r = is.read(tmp)) != -1) {
+                baos.write(tmp, 0, r);
+            }
+            return baos.toByteArray();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static byte[] parseRealtechV1(byte[] d, int targetEco, byte[] cfg) {
+        if (d == null || d.length < 22) {
+            return null;
+        }
+        String sig = new String(d, 0, 8, java.nio.charset.StandardCharsets.US_ASCII);
+        if (!"Realtech".equals(sig)) {
+            return null;
+        }
+        int numPatches = readLe16(d, 12);
+        if (numPatches <= 0 || 14 + 8 * numPatches > d.length) {
+            return null;
+        }
+        int chipBase = 14;
+        int lenBase = chipBase + 2 * numPatches;
+        int offBase = lenBase + 2 * numPatches;
+        int patchLen = 0;
+        int patchOff = 0;
+        for (int i = 0; i < numPatches; i++) {
+            int chipId = readLe16(d, chipBase + 2 * i);
+            if (chipId == targetEco) {
+                patchLen = readLe16(d, lenBase + 2 * i);
+                patchOff = readLe32(d, offBase + 4 * i);
+                break;
+            }
+        }
+        if (patchOff <= 0) {
+            patchLen = readLe16(d, lenBase);
+            patchOff = readLe32(d, offBase);
+        }
+        if (patchLen < 4 || patchOff < 0 || patchOff + patchLen > d.length) {
+            return null;
+        }
+        int cfgLen = cfg != null ? cfg.length : 0;
+        byte[] out = new byte[patchLen + cfgLen];
+        System.arraycopy(d, patchOff, out, 0, patchLen - 4);
+        // Append fw_version (bytes 8..11) per Linux btrtl rtlbt_parse_firmware
+        System.arraycopy(d, 8, out, patchLen - 4, 4);
+        if (cfgLen > 0) {
+            System.arraycopy(cfg, 0, out, patchLen, cfgLen);
+        }
+        return out;
     }
 
     private static int readLe16(byte[] d, int off) {
